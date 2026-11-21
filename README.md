@@ -124,15 +124,29 @@ Locked test pair φ̄ = 0.64, κ = 1.55 (thick border = the given t = 20 frame):
 
 ![Test pair](docs/figures/test_pair_0.64_k1.55_fields.png)
 
-### Backward and forward models
+### All three modes
 
-| Model | Validation mean | Validation, t = 40 | Unseen / test |
-| --- | --- | --- | --- |
-| Backward (t = 40 known) | 1.45% | given | to be added |
-| Forward (only t = 0 known) | 5.65% | 14.99% | to be added |
+| Model | Frame given for val / test pairs | Validation mean | Unseen mean (10 pairs) | Unseen, t = 40 | Test mean (locked, once) | Test, t = 40 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Bidirectional | t = 20 | 3.56% | 3.12% | 8.44% | 2.13% | 6.65% |
+| Backward | t = 40 | 1.45% | 3.19% | 7.19% | 4.18% | given |
+| Forward | none (only the built-in t = 0) | 5.65% | 3.69% | 9.42% | 3.53% | 7.47% |
+| No-physics interpolation | — | — | — | 12.27% | — | 16.07% |
 
-The three modes solve different tasks, so their numbers are not a ranking: backward is given the final pattern,
-forward only the initial noise.
+- **Unseen pairs are the fair comparison**: no model was given any frame of them. All three modes stay within
+  3.1–3.7%, and every unseen pair is predicted better than the interpolation baseline, in mean error and at t = 40.
+- **The forward test is the cleanest test**: in forward mode nothing of the test pairs is used in training.
+- **The backward test (4.18%) is higher than its validation (1.45%).** Both test pairs are off-critical
+  (φ̄ = 0.36, 0.64) at κ = 1.55, and the error peaks at t = 20 (12.3% and 8.0%), while droplets are still forming,
+  far from the given t = 40 frame. The validation pairs lie near φ̄ = 0.5. The unseen off-critical pair (0.33, 1.3)
+  shows the same mid-time peak (8.6% at t = 20). The number is reported as it came out.
+- The modes solve different tasks (final pattern given, middle frame given, only the initial noise), so their
+  validation numbers are not a ranking.
+
+<p float="left">
+  <img src="docs/figures/sweep_map_forward.png" width="49%"/>
+  <img src="docs/figures/sweep_map_backward.png" width="49%"/>
+</p>
 
 ### Growth law
 
@@ -284,6 +298,8 @@ python analysis/long_run_alpha.py
   (except rotations, mirror images and periodic shifts, see above). Training on several noise seeds, or conditioning
   on the snapshot, is the next step.
 - **One training seed per mode**; no run-to-run error bars yet.
+- **Validation pairs sit near φ̄ = 0.5.** Off-critical compositions are harder in the domain-formation stage
+  (t ≈ 20), which the backward test exposed; validation pairs at off-critical φ̄ would have shown this earlier.
 - **Late-time error** comes mainly from the timing of droplet coalescence (bidirectional, unseen pairs: about 8% at
   t = 40), and is largest at small κ, where the dynamics are fastest.
 - **L-BFGS** lowers the training loss and slightly improves validation, but raises the held-out PDE residual
@@ -307,4 +323,4 @@ Cahn–Hilliard phase separation", thesis project, IIT Gandhinagar, 2026.
 
 ## Acknowledgements
 
-Supervisor: *<name>*, *<department>*, IIT Gandhinagar. Computations were run on the IIT Gandhinagar HPC cluster.
+Supervisor: Prof. Pratyush Dayal, IIT Gandhinagar. Computations were run on the IIT Gandhinagar HPC cluster.
