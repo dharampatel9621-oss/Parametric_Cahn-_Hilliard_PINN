@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "One network for many materials: a two-parameter physics-informed neural network for Cahn-Hilliard phase separation"
+type: software
+authors:
+  - family-names: Patel
+    given-names: Dharamkumar
+    affiliation: "Indian Institute of Technology Gandhinagar"
+date-released: 2026-11-21
+license: MIT
+repository-code: "https://github.com/dharampatel9621-oss/Parametric_Cahn-_Hilliard_PINN"
+keywords:
+  - physics-informed neural networks
+  - Cahn-Hilliard equation
+  - phase separation
+  - parametric PDE
+  - spinodal decomposition
